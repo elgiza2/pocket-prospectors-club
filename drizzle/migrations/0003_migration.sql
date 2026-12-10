@@ -1,0 +1,1 @@
+update tln_config set value = jsonb_set(value::jsonb, '{app_url}', '"https://project--89aa3ca3-e853-4b0f-bafe-36a485749375-dev.lovable.app"') where key = 'settings'; insert into tln_config(key,value) values ('bot','{"username":"SilverStallionBot"}'::jsonb) on conflict (key) do nothing;
