@@ -1,0 +1,97 @@
+{
+  "source": "https://github.com/elgiza2/pocket-gram-mining-club",
+  "commit": "01c97e4",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "GitHub main 01c97e4",
+      "outcome": "import",
+      "status": "verified",
+      "next_action": "All five player pages and admin gate exercised in browser; build OK"
+    },
+    {
+      "capability": "schema",
+      "source": "tln_* migrations",
+      "outcome": "migrate to connected Supabase",
+      "status": "verified",
+      "next_action": "16 tln tables, 91 servers, 5 crew and 25 tasks created; existing tables retained"
+    },
+    {
+      "capability": "records",
+      "source": "No export supplied",
+      "outcome": "pending",
+      "status": "blocked",
+      "next_action": "Supply application CSV/JSON exports"
+    },
+    {
+      "capability": "auth identities",
+      "source": "Telegram signed initData; no Supabase account flow in source",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Owner supplied token verified as SilverStallionBot; bot identity saved. Verify signed Telegram launch after publishing and intentional cutover."
+    },
+    {
+      "capability": "authorization",
+      "source": "Telegram signature and server role checks",
+      "outcome": "preserve",
+      "status": "partial",
+      "next_action": "Signed initData tamper rejection tested; admin and demo gates exercised; real Telegram isolation needs signed launch"
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "Bundled game art; storage objects absent",
+      "outcome": "preserve bundled, import storage exports",
+      "status": "partial",
+      "next_action": "23 bundled assets uploaded and original coin preserved; source storage bytes pending export"
+    },
+    {
+      "capability": "external providers",
+      "source": "Telegram, Monetag, TON Connect, TONAPI, Dexscreener, Lovable AI",
+      "outcome": "preserve",
+      "status": "partial",
+      "next_action": "Dexscreener live price rendered; wallet manifest verified; Telegram, rewarded ads, paid flows and AI delivery require live verification"
+    },
+    {
+      "capability": "public endpoints",
+      "source": "Telegram webhook, cron, media, TON manifest",
+      "outcome": "preserve",
+      "status": "partial",
+      "next_action": "Unauthenticated cron denied; TON manifest and legacy icon exercised; webhook/storage live delivery pending"
+    },
+    {
+      "capability": "callbacks",
+      "source": "Telegram webhook",
+      "outcome": "preserve",
+      "status": "blocked",
+      "next_action": "Set new URL only after owner is ready; do not redirect live bot yet"
+    },
+    {
+      "capability": "schedules",
+      "source": "GitHub Actions every 10 minutes",
+      "outcome": "preserve",
+      "status": "blocked",
+      "next_action": "New repository must enable Actions and set published URL and cron credential"
+    },
+    {
+      "capability": "secrets",
+      "source": "Owner-supplied TELEGRAM_BOT_TOKEN",
+      "outcome": "use saved token",
+      "status": "verified",
+      "next_action": "getMe verified SilverStallionBot; bot identity saved. No webhook changes performed."
+    },
+    {
+      "capability": "cutover",
+      "source": "New app not published",
+      "outcome": "pending",
+      "status": "blocked",
+      "next_action": "Publish and switch bot/app/scheduler URLs intentionally"
+    },
+    {
+      "capability": "verification",
+      "source": "Source tests + browser",
+      "outcome": "verify",
+      "status": "partial",
+      "next_action": "21 tests pass; desktop/mobile pages verified; signed create/update/delete and on-chain payment need owner session"
+    }
+  ]
+}

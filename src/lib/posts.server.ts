@@ -1,0 +1,106 @@
+import { db } from "./db.server";
+import { streamResponse, generateImage } from "@lovable.dev/ai-gateway";
+import { z } from "zod";
+import { tgApi } from "./telegram.server";
+import { channelCaption, channelKeyboard } from "./channel-post";
+
+
+const THEMES = [
+  "Spotlight one server family (Ember Box, Volt Cell, Stack Rack, Prism Core, Turbo Fan, Deep Rig, Comet, Orbit, Crown Vault) and why bigger machines mine faster",
+  "Referral power: friends earn you 15% of their mining forever plus a bonus per verified friend; 50 friends unlock the free Friend Node",
+  "Turbo with ads: every rewarded ad adds +10% speed for 30 minutes, stacking to +200%",
+  "Daily quests ladder up to the 1,000-ad Legend reward",
+  "Meet the crew characters (Pip, Volt, Mira, Rex, Zenith) and their mining bonuses",
+  "Flash deal of the day: one server at 35% off until midnight UTC",
+  "Storage upgrades: keep mining up to 24 hours without claiming",
+  "Daily check-in streaks that grow for 7 days",
+  "Withdrawing TALON: reach 1 TALON and withdraw straight to your TON wallet",
+  "Turbo Pass doubles all mining for 24 hours",
+];
+
+const STYLE =
+  "Warm grainy pastel gradient background (lemon, peach, sage or rose), one glossy 3D toy-like object as hero, soft studio light, subtle film grain, clean, premium, minimal, lots of breathing room, no text, no letters, no logos, no watermark";
+
+async function aiJson(prompt: string) {
+  const stream = await streamResponse({
+      model: "openai/gpt-6.1-sol",
+      reasoning: { effort: "low" },
+      input: [
+        {
+          role: "system",
+          content:
+            "You write short, punchy Telegram channel posts for TALON, a mining game Mini App. Users mine TALON tokens with servers, boost with ads, invite friends, and pay upgrades in GRAM. English only. No emojis, decorative symbols or Markdown formatting. Hype but honest: never promise profits or guaranteed returns.",
+        },
+        { role: "user", content: prompt },
+      ],
+      text: {
+        format: {
+          type: "json_schema",
+          name: "channel_post",
+          strict: true,
+          schema: {
+            type: "object",
+            additionalProperties: false,
+            required: ["headline", "body", "image_subject"],
+            properties: {
+              headline: { type: "string", description: "Max 60 chars, plain text, no emojis" },
+              body: { type: "string", description: "2-4 short lines, max 420 chars, plain text, no emojis" },
+              image_subject: { type: "string", description: "One glossy 3D object to illustrate the post" },
+            },
+          },
+        },
+      },
+  });
+  let text = "";
+  for await (const event of stream) {
+    if (event.type === "response.output_text.delta") text += event.delta;
+    if (event.type === "response.refusal.delta") throw new Error("AI declined this post");
+    if (event.type === "response.incomplete") throw new Error("AI post was not completed");
+  }
+  if (!text) throw new Error("AI returned no text");
+  return z.object({ headline: z.string(), body: z.string(), image_subject: z.string() }).parse(JSON.parse(text));
+}
+
+async function aiImage(subject: string) {
+  const json = await generateImage({
+      model: "openai/gpt-image-2.5-sunburst",
+      prompt: `${subject}. ${STYLE}`,
+      size: "1536x1024",
+      quality: "medium",
+  });
+  const b64: string | undefined = json.data?.[0]?.b64_json;
+  if (!b64) throw new Error("AI returned no image");
+  return Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+}
+
+export async function publishChannelPost(opts: { slot: string; appUrl: string; chat: string; botUsername: string }) {
+  const theme = THEMES[Math.floor(Math.random() * THEMES.length)] ?? THEMES[0];
+  let headline = "TALON never stops mining";
+  let body = "Your servers mine every second. Claim, boost with Turbo and invite friends to mine even faster.";
+  let photo = `${opts.appUrl}/game/welcome.jpg`;
+  try {
+    const post = await aiJson(`Write today's post about: ${theme}.`);
+    headline = post.headline;
+    body = post.body;
+    try {
+      const bytes = await aiImage(post.image_subject);
+      const path = `posts/${opts.slot.replace(/[^a-z0-9-]/gi, "-")}.png`;
+      const { error } = await db().storage.from("tln-media").upload(path, bytes, { contentType: "image/png", upsert: true });
+      if (!error) photo = `${opts.appUrl}/api/public/media/${path}`;
+      else console.error("upload failed", error.message);
+    } catch (e) {
+      console.error("post image failed", e);
+    }
+  } catch (e) {
+    console.error("post text failed", e);
+  }
+  const caption = channelCaption(headline, body);
+  const msg = await tgApi<{ message_id: number }>("sendPhoto", {
+    chat_id: opts.chat,
+    photo,
+    caption,
+    parse_mode: "HTML",
+    reply_markup: channelKeyboard(),
+  });
+  return { messageId: msg.message_id, headline, photo };
+}
