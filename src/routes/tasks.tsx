@@ -28,7 +28,7 @@ export const Route = createFileRoute("/tasks")({
 
 const ICONS = { message: MessageCircle, globe: Globe, browse: MousePointerClick, coin: Trophy } as const;
 
-function TaskRow({ t, onClaim, busy }: { t: TaskView; onClaim: (t: TaskView) => void; busy: boolean }) {
+export function TaskRow({ t, onClaim, busy }: { t: TaskView; onClaim: (t: TaskView) => void; busy: boolean }) {
   const [opened, setOpened] = useState(false);
   const Icon = ICONS[t.icon as keyof typeof ICONS] ?? Globe;
   const needsVisit = t.kind === "link" || t.kind === "community";

@@ -66,4 +66,8 @@
 - [x] Make all text readable over the see-through cards
 - [x] Withdrawal and payment alerts go to the owner admin @HASSAWY
 
-- [ ] Add StoneMineAppBot and OddsX_ArenaBot as matching one-time open-bot tasks and verify them.
+- [x] Add StoneMineAppBot and OddsX_ArenaBot as matching one-time open-bot tasks; saved reward 0.002 TALON, mobile opening flow and interaction tests passed.
+
+- [x] Confirm the requested bot tasks belong on Quests (/tasks).
+
+- [x] Keep the two requested bots in place of previous open-bot tasks: confirmed these are the only saved link tasks; other quests preserved.
