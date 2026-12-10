@@ -6,6 +6,15 @@ import { APP_LOGO } from "@/lib/game/catalog";
 import { haptic } from "@/lib/telegram-webapp";
 import { useGame } from "@/lib/game/use-game";
 import { Coin, TintedObject } from "./ui";
+import fireHorseVideo from "@/assets/fire-horse-loop.mp4.asset.json";
+
+function BackgroundVideo() {
+  return (
+    <div className="bg-video" aria-hidden="true">
+      <video src={fireHorseVideo.url} autoPlay muted loop playsInline preload="auto" />
+    </div>
+  );
+}
 
 const TABS = [
   { to: "/", label: "Mine", image: "/game/nav-mine.webp", tint: "var(--tint-yellow)" },
@@ -86,6 +95,7 @@ export function TopBar() {
 export function GameLayout({ children }: { children: ReactNode }) {
   return (
     <div className="app-bg min-h-[100dvh]">
+      <BackgroundVideo />
       <div className="flying-horses" aria-hidden="true">
         {[0, 1, 2].map((horse) => (
           <img key={horse} src={APP_LOGO} alt="" width={56} height={56} className="flying-horse object-contain" />
@@ -103,6 +113,7 @@ export function GameLayout({ children }: { children: ReactNode }) {
 export function Splash({ error }: { error?: string }) {
   return (
     <div className="app-bg grid min-h-[100dvh] place-items-center px-8 text-center">
+      <BackgroundVideo />
       <div className="animate-rise">
         <img src={APP_LOGO} alt="ONYX Stallion" width={112} height={112} fetchPriority="high" className="mx-auto size-28 object-contain horse-fire" />
         <div className="display mt-6 text-[52px]">TALON</div>
