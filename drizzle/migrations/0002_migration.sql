@@ -1,0 +1,1 @@
+update tln_config set value = jsonb_set(value::jsonb, '{pay_address}', '"UQBsqs-a8fVKoo-4qMSupT3GqG0CaGO2miO515gzhWD6DwqO"') where key = 'settings';
