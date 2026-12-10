@@ -230,7 +230,7 @@
 .flying-horses {
   position: fixed;
   inset: 0;
-  z-index: 2;
+  z-index: 0;
   pointer-events: none;
   overflow: hidden;
 }
@@ -416,3 +416,9 @@
 .app-bg main :is(.bg-sage-deep, [class*="bg-lemon"], [class*="bg-peach"], [class*="bg-rose"], [class*="bg-sage"]) :is(.text-ink, .text-foreground, .text-cream) { color: oklch(0.17 0.004 90) !important; }
 .app-bg main :is(input, textarea) { color: var(--cream); caret-color: var(--fire); }
 .app-bg main :is(input, textarea)::placeholder { color: oklch(0.8 0.03 80 / 0.6); }
+
+/* The sticky header keeps a solid frosted plate so scrolled content never bleeds through it */
+.app-bg .topbar-card {
+  background: oklch(0.15 0.045 268 / 0.88) !important;
+  backdrop-filter: blur(22px) saturate(1.6);
+}

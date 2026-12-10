@@ -142,7 +142,9 @@ function FriendsPage() {
       </Panel>
       <GlassCard className="p-2">
         {(friends.data?.contest.leaders ?? []).length === 0 && (
-          <p className="p-3 text-center text-[13px] font-semibold text-muted-foreground">Bring today's first new miner.</p>
+          <p className="p-3 text-center text-[13px] font-semibold text-muted-foreground">
+            {s.demo ? "The daily race runs inside Telegram." : "Bring today's first new miner."}
+          </p>
         )}
         {(friends.data?.contest.leaders ?? []).map((r) => (
           <div key={r.tgId} className={r.me ? "flex items-center gap-3 rounded-2xl bg-lemon px-3 py-2.5" : "flex items-center gap-3 px-3 py-2.5"}>
@@ -162,7 +164,9 @@ function FriendsPage() {
       <SectionTitle title="Your friends" />
       <GlassCard className="p-2">
         {(friends.data?.friends ?? []).length === 0 && (
-          <p className="p-3 text-center text-[13px] font-semibold text-muted-foreground">No friends yet — share your link.</p>
+          <p className="p-3 text-center text-[13px] font-semibold text-muted-foreground">
+            {s.demo ? "Your squad shows up once you open TALON in Telegram." : "No friends yet — share your link."}
+          </p>
         )}
         {(friends.data?.friends ?? []).map((f, i) => (
           <div key={i} className="flex items-center gap-3 px-3 py-2.5">

@@ -73,7 +73,7 @@ export function TopBar() {
   const me = data?.me;
   return (
     <div className="safe-top sticky top-0 z-30 -mx-4 mb-3 px-3 pb-2">
-      <div className="glass-strong flex items-center justify-between gap-3 rounded-[26px] p-2">
+      <div className="glass-strong topbar-card flex items-center justify-between gap-3 rounded-[26px] p-2">
         <div className="flex min-w-0 items-center gap-2.5">
           <div className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-full text-sm font-extrabold text-cream">
             <img src={APP_LOGO} alt="ONYX Stallion" width={40} height={40} className="size-full object-contain horse-fire" />
