@@ -57,9 +57,9 @@ export function welcomeCaption(firstName: string) {
       { type: "bold", offset, length: emoji.length + text.length + 1 },
     );
   }
-  caption += "\n\nYour server is already mining. Tap Start mining.";
-  const actionOffset = caption.lastIndexOf("Start mining");
-  entities.push({ type: "bold", offset: actionOffset, length: "Start mining".length });
+  caption += "\n\nYour server is already mining. Tap Start app.";
+  const actionOffset = caption.lastIndexOf("Start app");
+  entities.push({ type: "bold", offset: actionOffset, length: "Start app".length });
   return { caption, entities };
 }
 
@@ -68,7 +68,7 @@ export async function welcome(chatId: number, firstName: string, appUrl: string)
   const invite = inviteLink(bot.username, chatId);
   const settings = await getSettings();
   const buttons: Btn[][] = [
-    [{ text: "Start mining", icon_custom_emoji_id: TG_ICON.mine, web_app: { url: `${appUrl}/` }, style: "success" }],
+    [{ text: "Start app", icon_custom_emoji_id: TG_ICON.mine, web_app: { url: `${appUrl}/` }, style: "success" }],
     [
       { text: "Daily quests", icon_custom_emoji_id: TG_ICON.quest, web_app: { url: `${appUrl}/tasks` }, style: "primary" },
       { text: "Invite & earn", icon_custom_emoji_id: TG_ICON.earn, web_app: { url: `${appUrl}/friends` }, style: "success" },

@@ -89,7 +89,11 @@ export async function fetchIncoming(address: string): Promise<TonTx[]> {
   const res = await fetch(`https://tonapi.io/v2/blockchain/accounts/${address}/transactions?limit=100`, {
     headers: { Accept: "application/json" },
   });
-  if (!res.ok) throw new Error(`TON lookup failed [${res.status}]`);
+  if (!res.ok) {
+    const detail = await res.text();
+    console.error(`TON lookup failed [${res.status}]: ${detail}`);
+    throw new Error(`TON lookup failed [${res.status}]: ${detail}`);
+  }
   const json = (await res.json()) as { transactions?: TonTx[] };
   return json.transactions ?? [];
 }
@@ -100,9 +104,12 @@ export async function verifyPending(onlyIds?: string[]) {
     .from("tln_payments")
     .select("*")
     .eq("status", "pending")
-    .gte("created_at", new Date(Date.now() - 72 * 3600_000).toISOString());
+    .gte("created_at", new Date(Date.now() - 72 * 3600_000).toISOString())
+    .order("created_at", { ascending: true })
+    .limit(100);
   if (onlyIds?.length) q = q.in("id", onlyIds);
-  const { data: pending } = await q;
+  const { data: pending, error } = await q;
+  if (error) throw new Error("Couldn't load pending payments");
   if (!pending?.length) return [];
   const settings = await getSettings();
   const txs = await fetchIncoming(settings.pay_address);
@@ -117,7 +124,8 @@ export async function verifyPending(onlyIds?: string[]) {
     if (!tx) continue;
     const paidNano = Number(tx.in_msg?.value ?? 0);
     if (paidNano < num(p.amount_gram) * 1e9 * 0.995) continue;
-    const { data: used } = await db().from("tln_payments").select("id").eq("tx_hash", tx.hash).maybeSingle();
+    const { data: used, error: lookupError } = await db().from("tln_payments").select("id").eq("tx_hash", tx.hash).maybeSingle();
+    if (lookupError) throw new Error("Couldn't verify the payment transaction");
     if (used) continue;
     const result = await rpc("tln_fulfill_payment", { _pid: p.id, _tx: tx.hash, _sender: tx.in_msg?.source?.address ?? null });
     if (result?.ok && !result.already) {

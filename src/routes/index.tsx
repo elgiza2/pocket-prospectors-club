@@ -306,7 +306,9 @@ function MinePage() {
 
       <SectionTitle title="Power-ups" />
       <div className="grid grid-cols-2 gap-3">
-        <GlassCard
+        <Button
+          variant="glass"
+          className="block h-auto whitespace-normal rounded-3xl p-4 text-left"
           onClick={() =>
             pay({
               kind: "pass",
@@ -322,7 +324,7 @@ function MinePage() {
             {passActive(me, now) ? `Active · ${fmtDuration(Date.parse(me.passUntil!) - now)}` : "2× mining · 24h"}
           </div>
           <div className="mt-2 text-[13px] font-extrabold">{fmtGram(econ.passPriceGram)} GRAM</div>
-        </GlassCard>
+        </Button>
         <Link to="/friends" className="glass press block rounded-3xl p-4">
           <TintedObject src="/game/crew-mira.webp" tint="var(--tint-green)" className="size-14" />
           <div className="mt-2 text-[15px] font-extrabold tracking-tight">Invite & earn</div>

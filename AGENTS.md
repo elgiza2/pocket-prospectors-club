@@ -49,3 +49,5 @@ use the editor.
 - Keep the burning logo in APP_LOGO separate from currency artwork so logo changes never alter currency presentation or values.
 - Render decorative horse flights in the shared game shell, ignoring pointer events and disabling motion for reduced-motion users.
 - Build bot/referral URLs through the shared app-links helpers and serve the TON manifest under /api/public/ so external wallets bypass the preview authentication wall.
+- Keep payment attempts generation-scoped, check confirmation serially, and retry verification rather than resending a submitted transfer; this prevents duplicate charges and stale dialog updates.
+- Gate the player shell once per app opening with a welcome screen using the loaded player name, keeping navigation and refreshed balances from replaying it.

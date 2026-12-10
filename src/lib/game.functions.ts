@@ -156,7 +156,7 @@ export const checkPayment = createServerFn({ method: "POST" })
     const { data: p } = await db().from("tln_payments").select("status, tg_id").eq("id", data.id).maybeSingle();
     if (!p || Number(p.tg_id) !== context.tg.id) throw new Error("Payment not found");
     if (p.status === "paid") return { status: "paid" as const };
-    await verifyPending([data.id]).catch((e) => console.error(e));
+    await verifyPending([data.id]);
     const { data: after } = await db().from("tln_payments").select("status").eq("id", data.id).single();
     return { status: after?.status as "paid" | "pending" | "expired" };
   });

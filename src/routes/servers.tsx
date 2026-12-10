@@ -161,18 +161,19 @@ function ServersPage() {
           {STORAGE_TIERS.map((t) => {
             const have = me.storageHours >= t.hours;
             return (
-              <button
+              <Button
                 key={t.hours}
+                variant="glass"
                 disabled={have}
                 onClick={() => pay({ kind: "storage", item: String(t.hours), title: `${t.hours}h storage` })}
                 className={cn(
-                  "press rounded-2xl px-1 py-3 text-center",
+                  "h-auto flex-col gap-0 rounded-2xl px-1 py-3 text-center",
                   have ? "bg-ink text-cream" : "bg-ink/6",
                 )}
               >
                 <div className="text-[18px] font-extrabold tracking-tight">{t.hours}h</div>
                 <div className="text-[11px] font-bold opacity-75">{have ? "Owned" : `${fmtGram(t.priceGram)} GRAM`}</div>
-              </button>
+              </Button>
             );
           })}
         </div>

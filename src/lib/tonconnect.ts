@@ -14,23 +14,24 @@ async function getUI(botUsername: string | null) {
   return instance;
 }
 
-function waitConnected(ui: TonConnectUI) {
+function openAndWaitConnected(ui: TonConnectUI) {
   return new Promise<void>((resolve, reject) => {
     if (ui.connected) return resolve();
-    const offStatus = ui.onStatusChange((w) => {
-      if (w) {
-        offStatus();
-        offModal();
-        resolve();
-      }
-    });
-    const offModal = ui.onModalStateChange((s) => {
-      if (s.status === "closed" && !ui.connected) {
-        offStatus();
-        offModal();
-        reject(new Error("Wallet not connected"));
-      }
-    });
+    let offStatus = () => {};
+    let offModal = () => {};
+    let settled = false;
+    const finish = (error?: Error) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timeout);
+      offStatus();
+      offModal();
+      if (error) reject(error); else resolve();
+    };
+    const timeout = setTimeout(() => finish(new Error("Wallet connection timed out. Please try again.")), 120_000);
+    offStatus = ui.onStatusChange((w) => { if (w) finish(); }, (error) => finish(error));
+    offModal = ui.onModalStateChange((s) => { if (s.status === "closed" && !ui.connected) finish(new Error("Wallet not connected")); });
+    void ui.openModal().then(() => { if (ui.connected) finish(); }).catch((error: Error) => finish(error));
   });
 }
 
@@ -38,7 +39,8 @@ async function accountAddress(ui: TonConnectUI) {
   const account = ui.account;
   if (!account) return null;
   const { CHAIN, toUserFriendlyAddress } = await import("@tonconnect/sdk");
-  return toUserFriendlyAddress(account.address, account.chain === CHAIN.TESTNET);
+  if (account.chain !== CHAIN.MAINNET) throw new Error("Switch your wallet to TON mainnet before continuing");
+  return toUserFriendlyAddress(account.address, false);
 }
 
 /** Restores an existing TON Connect session without opening a wallet modal. */
@@ -53,8 +55,7 @@ export async function connectTonWallet(botUsername: string | null, change = fals
   await ui.connectionRestored;
   if (change && ui.connected) await ui.disconnect();
   if (!ui.connected) {
-    await ui.openModal();
-    await waitConnected(ui);
+    await openAndWaitConnected(ui);
   }
   const address = await accountAddress(ui);
   if (!address) throw new Error("Wallet address is unavailable");

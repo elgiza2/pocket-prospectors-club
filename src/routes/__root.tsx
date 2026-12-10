@@ -16,6 +16,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 import { Button } from "@/components/ui/button";
 import { GameLayout, Splash } from "@/components/game/shell";
+import { WelcomeGate } from "@/components/game/welcome";
 import { PaymentProvider } from "@/components/game/payment";
 import { bootTelegram } from "@/lib/telegram-webapp";
 import { useGame } from "@/lib/game/use-game";
@@ -119,7 +120,7 @@ function GameGate({ children }: { children: ReactNode }) {
       </div>
     );
   if (isLoading || !data) return <Splash />;
-  return <GameLayout>{children}</GameLayout>;
+  return <WelcomeGate name={data.me.name}><GameLayout>{children}</GameLayout></WelcomeGate>;
 }
 
 function RootComponent() {

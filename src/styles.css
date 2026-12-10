@@ -47,6 +47,7 @@
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-cream: var(--cream);
+  --color-fire-soft: var(--fire-soft);
   --color-cream-deep: var(--cream-deep);
   --color-lemon: var(--lemon);
   --color-lemon-deep: var(--lemon-deep);
@@ -234,6 +235,9 @@
   pointer-events: none;
   overflow: hidden;
 }
+.welcome-progress { animation: welcome-progress 2s linear both; }
+@keyframes welcome-progress { from { transform: scaleX(0); transform-origin: left; } to { transform: scaleX(1); transform-origin: left; } }
+@media (prefers-reduced-motion: reduce) { .welcome-progress { animation: none; } }
 .flying-horse {
   position: absolute;
   width: 56px;

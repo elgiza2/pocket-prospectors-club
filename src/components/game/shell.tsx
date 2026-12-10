@@ -8,7 +8,7 @@ import { useGame } from "@/lib/game/use-game";
 import { Coin, TintedObject } from "./ui";
 import fireHorseVideo from "@/assets/fire-horse-loop.mp4.asset.json";
 
-function BackgroundVideo() {
+export function BackgroundVideo() {
   return (
     <div className="bg-video" aria-hidden="true">
       <video src={fireHorseVideo.url} autoPlay muted loop playsInline preload="auto" />
