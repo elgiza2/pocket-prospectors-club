@@ -1,0 +1,1 @@
+update tln_config set value = jsonb_set(value::jsonb, '{ad_zone}', '"12414832"') where key = 'settings';

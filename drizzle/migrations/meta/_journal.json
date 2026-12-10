@@ -8,6 +8,13 @@
       "when": 1796938355373,
       "tag": "0000_talon_game_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796941234937,
+      "tag": "0001_migration",
+      "breakpoints": true
     }
   ]
 }
