@@ -1,4 +1,5 @@
 import { db, getSettings, rpc } from "./db.server";
+import { absoluteGameAsset } from "./game-assets";
 import { fmtTalon } from "./game/format";
 import { adminRole, ensurePlayer } from "./game.server";
 import { escapeHtml, getBot, keyboard, TG_ICON, tgApi, type Btn } from "./telegram.server";
@@ -82,17 +83,18 @@ export async function welcome(chatId: number, firstName: string, appUrl: string)
     ],
   ];
   const { caption, entities } = welcomeCaption(firstName);
+  const photo = absoluteGameAsset("/game/welcome.jpg", appUrl);
   try {
     await tgApi("sendPhoto", {
       chat_id: chatId,
-      photo: `${appUrl}/game/welcome.jpg`,
+      photo,
       caption,
       caption_entities: entities,
       reply_markup: keyboard(buttons),
     });
   } catch {
     try {
-      await tgApi("sendPhoto", { chat_id: chatId, photo: `${appUrl}/game/welcome.jpg`, caption, reply_markup: keyboard(buttons) });
+      await tgApi("sendPhoto", { chat_id: chatId, photo, caption, reply_markup: keyboard(buttons) });
     } catch {
       await tgApi("sendMessage", { chat_id: chatId, text: caption, reply_markup: keyboard(buttons) });
     }

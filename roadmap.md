@@ -71,3 +71,5 @@
 - [x] Confirm the requested bot tasks belong on Quests (/tasks).
 
 - [x] Keep the two requested bots in place of previous open-bot tasks: confirmed these are the only saved link tasks; other quests preserved.
+
+- [x] إظهار صورة مع مهمة فتح البوت في Quests، وإصلاح صورة رسالة /start في البوت لتُحمّل من رابط عام.

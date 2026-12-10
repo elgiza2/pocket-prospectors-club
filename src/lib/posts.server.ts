@@ -1,4 +1,5 @@
 import { db } from "./db.server";
+import { absoluteGameAsset } from "./game-assets";
 import { streamResponse, generateImage } from "@lovable.dev/ai-gateway";
 import { z } from "zod";
 import { tgApi } from "./telegram.server";
@@ -77,7 +78,7 @@ export async function publishChannelPost(opts: { slot: string; appUrl: string; c
   const theme = THEMES[Math.floor(Math.random() * THEMES.length)] ?? THEMES[0];
   let headline = "TALON never stops mining";
   let body = "Your servers mine every second. Claim, boost with Turbo and invite friends to mine even faster.";
-  let photo = `${opts.appUrl}/game/welcome.jpg`;
+  let photo = absoluteGameAsset("/game/welcome.jpg", opts.appUrl);
   try {
     const post = await aiJson(`Write today's post about: ${theme}.`);
     headline = post.headline;

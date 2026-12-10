@@ -49,6 +49,17 @@ export function bundledGameAsset(path: string): string | undefined {
   return GAME_ASSETS[path];
 }
 
+/**
+ * Absolute, publicly fetchable URL for a catalog image.
+ * Telegram downloads photo URLs itself, so it must not be pointed at a route
+ * that the hosting auth wall can block.
+ */
+export function absoluteGameAsset(path: string, base: string): string {
+  const asset = GAME_ASSETS[path];
+  if (!asset) return `${base.replace(/\/$/, "")}${path}`;
+  return asset.startsWith("http") ? asset : `${base.replace(/\/$/, "")}${asset}`;
+}
+
 export function isCrewAsset(url: string): boolean {
   return [stallionAsset.url, ivoryAsset.url, silverAsset.url, copperAsset.url, pearlAsset.url, goldAsset.url, steed1.url, steed2.url, steed3.url, steed4.url, steed5.url, steed6.url, steed7.url, steed8.url, steed9.url].includes(url);
 }
