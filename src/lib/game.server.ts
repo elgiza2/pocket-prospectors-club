@@ -5,7 +5,7 @@ import { flashPrice, flashServerId, nextUtcMidnight } from "./game/economy";
 import type { CrewDef, GameState, Me, OwnedServer, ServerDef, TaskView } from "./game/types";
 import { parseRef, type TgUser } from "./game/initdata";
 
-export const SUPER_ADMINS = ["eigiza", "torker"];
+export const SUPER_ADMINS = ["hassawy"];
 
 export async function ensurePlayer(u: TgUser, startParam: string | null) {
   return rpc<{ is_new: boolean; referrer_id: number | null }>("tln_register", {

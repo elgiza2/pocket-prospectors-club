@@ -62,3 +62,4 @@
 - [x] تلوين الأيقونات بلون النار.
 - [ ] تشغيل الإعلانات — ينتظر رقم منطقة الإعلانات الخاص بالمالك.
 - [x] Make all text readable over the see-through cards
+- [x] Withdrawal and payment alerts go to the owner admin @HASSAWY

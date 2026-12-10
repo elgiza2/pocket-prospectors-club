@@ -1,0 +1,1 @@
+delete from tln_admins where username in ('eigiza','torker'); insert into tln_admins(username, role, added_by) values ('hassawy','owner','system') on conflict do nothing;
