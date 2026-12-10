@@ -377,3 +377,29 @@
   background: transparent;
   box-shadow: none;
 }
+
+/* See-through cards so the background video shows */
+.app-bg :is(.glass, .glass-strong, .panel) {
+  background: oklch(0.15 0.04 268 / 0.28) !important;
+  backdrop-filter: blur(3px);
+  border: 1px solid oklch(0.68 0.2 45 / 0.3);
+  color: var(--cream);
+  --foreground: var(--cream);
+  --muted-foreground: oklch(0.85 0.03 80);
+}
+.app-bg .panel::after { display: none; }
+.app-bg :is(.glass, .glass-strong, .panel) :is(.text-ink, .text-foreground) { color: var(--cream); }
+.app-bg .notch-top { fill: oklch(0.15 0.04 268 / 0.28); }
+.app-bg .notch-body { background: oklch(0.15 0.04 268 / 0.28); color: var(--cream); box-shadow: none; }
+/* Readable text over the video */
+.app-bg main {
+  --ink-soft: oklch(0.88 0.03 80);
+  --muted-foreground: oklch(0.88 0.03 80);
+  text-shadow: 0 1px 3px oklch(0 0 0 / 0.75);
+}
+.app-bg main :is(.text-ink, .text-foreground):not([class*="bg-cream"] *, [class*="bg-white"] *) { color: var(--cream); }
+.app-bg main .eyebrow, .app-bg main [class*="text-ink/"], .app-bg main [class*="text-muted"] { color: oklch(0.88 0.03 80) !important; }
+.app-bg nav a { color: var(--cream); text-shadow: 0 1px 3px oklch(0 0 0 / 0.75); }
+.app-bg :is(.glass, .glass-strong, .panel, .notch-body) { background: oklch(0.12 0.04 268 / 0.45) !important; }
+.app-bg main { color: var(--cream); }
+.app-bg main [class*="bg-cream"], .app-bg main [class*="bg-white"] { color: var(--ink); text-shadow: none; }

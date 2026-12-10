@@ -57,10 +57,10 @@ export function GlassCard({ className, children, onClick }: { className?: string
 export function NotchStrip({ items, className }: { items: { label: string; value: ReactNode }[]; className?: string }) {
   return (
     <div className={cn("relative -mt-7 px-1", className)}>
-      <svg viewBox="0 0 400 28" preserveAspectRatio="none" className="block h-7 w-full fill-cream" aria-hidden>
+      <svg viewBox="0 0 400 28" preserveAspectRatio="none" className="notch-top block h-7 w-full fill-cream" aria-hidden>
         <path d="M0 28 L0 18 Q0 8 12 8 L150 8 Q166 8 172 2 Q176 0 186 0 L214 0 Q224 0 228 2 Q234 8 250 8 L388 8 Q400 8 400 18 L400 28 Z" />
       </svg>
-      <div className="grid grid-cols-4 gap-1 rounded-b-3xl bg-cream px-3 pb-4 pt-1 shadow-soft">
+      <div className="grid grid-cols-4 gap-1 notch-body rounded-b-3xl bg-cream px-3 pb-4 pt-1 shadow-soft">
         {items.map((it) => (
           <div key={it.label} className="min-w-0 text-center">
             <div className="num truncate text-[17px] font-extrabold tracking-tight">{it.value}</div>
