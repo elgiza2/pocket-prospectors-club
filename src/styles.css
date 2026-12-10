@@ -402,4 +402,17 @@
 .app-bg nav a { color: var(--cream); text-shadow: 0 1px 3px oklch(0 0 0 / 0.75); }
 .app-bg :is(.glass, .glass-strong, .panel, .notch-body) { background: oklch(0.12 0.04 268 / 0.45) !important; }
 .app-bg main { color: var(--cream); }
-.app-bg main [class*="bg-cream"], .app-bg main [class*="bg-white"] { color: var(--ink); text-shadow: none; }
+/* Light chips and strips become frosted dark so all text is cream */
+.app-bg main :is([class*="bg-cream"], [class*="bg-white"], [class*="bg-ink/"], [class*="bg-muted"], [class*="bg-secondary"]):not(.bg-video *) {
+  background: oklch(1 0 0 / 0.12) !important;
+  color: var(--cream) !important;
+}
+.app-bg main :is(.text-ink, .text-ink-soft, .text-foreground, .text-muted-foreground, [class*="text-ink/"], [class*="text-black"]) { color: var(--cream) !important; }
+.app-bg main [class*="text-ink/"], .app-bg main .text-muted-foreground, .app-bg main .text-ink-soft { color: oklch(0.86 0.03 80) !important; }
+.app-bg main :is(.bg-success, [class*="bg-success"]) { color: oklch(0.15 0.03 150) !important; text-shadow: none; }
+.app-bg main .bg-ink { color: var(--cream) !important; }
+.app-bg main .progress-fill { background: linear-gradient(90deg, var(--fire), oklch(0.8 0.17 70)); }
+.app-bg main :is(.bg-sage-deep, [class*="bg-lemon"], [class*="bg-peach"], [class*="bg-rose"], [class*="bg-sage"]) { color: oklch(0.17 0.004 90) !important; text-shadow: none; }
+.app-bg main :is(.bg-sage-deep, [class*="bg-lemon"], [class*="bg-peach"], [class*="bg-rose"], [class*="bg-sage"]) :is(.text-ink, .text-foreground, .text-cream) { color: oklch(0.17 0.004 90) !important; }
+.app-bg main :is(input, textarea) { color: var(--cream); caret-color: var(--fire); }
+.app-bg main :is(input, textarea)::placeholder { color: oklch(0.8 0.03 80 / 0.6); }

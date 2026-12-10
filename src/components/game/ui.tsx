@@ -79,7 +79,7 @@ export function Progress({ value, className, tone = "ink" }: { value: number; cl
       <div
         className={cn(
           "h-full rounded-full transition-[width] duration-700",
-          tone === "ink" && "bg-ink",
+          tone === "ink" && "bg-ink progress-fill",
           tone === "success" && "bg-success",
           tone === "lemon" && "bg-lemon-deep",
         )}
