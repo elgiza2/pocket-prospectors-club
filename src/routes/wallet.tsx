@@ -156,6 +156,9 @@ function WalletPage() {
         openLink(s.settings.communityUrl);
         toast("Join the channel, then tap Check again");
       }
+    } catch (error) {
+      haptic.error();
+      toast.error((error as Error).message);
     } finally {
       setChecking(false);
     }
@@ -197,12 +200,14 @@ function WalletPage() {
       <Panel hue="peach" className="p-5">
         <div className="flex items-center justify-between">
           <div className="eyebrow">Amount</div>
-          <button
-            className="press rounded-full bg-cream/60 px-3 py-1 text-[11px] font-extrabold"
+          <Button
+            size="sm"
+            variant="glass"
+            className="h-7 px-3 text-[11px]"
             onClick={() => setAmount(String(Math.floor(me.balance * 1e6) / 1e6))}
           >
             MAX
-          </button>
+          </Button>
         </div>
         <div className="mt-1 flex items-baseline gap-2">
           <input
@@ -297,7 +302,7 @@ function WalletPage() {
         <>
           <SectionTitle title="Withdrawals" />
           <GlassCard className="p-2">
-            {hist.data!.withdrawals.map((w) => (
+            {(hist.data?.withdrawals ?? []).map((w) => (
               <div key={w.id} className="flex items-center justify-between px-3 py-2.5">
                 <div>
                   <div className="num text-[14px] font-extrabold">{fmtTalon(w.amount, 4)} TALON</div>

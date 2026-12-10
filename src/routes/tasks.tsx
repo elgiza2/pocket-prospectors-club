@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import { toast } from "sonner";
 import { Check, ExternalLink, Globe, MessageCircle, MousePointerClick, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { WatchAdButton } from "@/components/game/ad-button";
@@ -53,9 +54,14 @@ export function TaskRow({ t, onClaim, busy }: { t: TaskView; onClaim: (t: TaskVi
         <Button
           size="sm"
           variant="lemon"
+          disabled={busy || !t.url}
           onClick={() => {
-            if (t.url) openLink(t.url);
-            setTimeout(() => setOpened(true), 2500);
+            if (!t.url) return;
+            try {
+              if (openLink(t.url)) setTimeout(() => setOpened(true), 2500);
+            } catch {
+              toast.error("This quest link is unavailable");
+            }
           }}
         >
           Go <ExternalLink />

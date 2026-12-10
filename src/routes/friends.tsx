@@ -8,7 +8,8 @@ import { getFriends } from "@/lib/game.functions";
 import { fmtTalon } from "@/lib/game/format";
 import { familyImage } from "@/lib/game/catalog";
 import { useGame } from "@/lib/game/use-game";
-import { haptic, shareLink } from "@/lib/telegram-webapp";
+import { copyText, haptic, shareLink } from "@/lib/telegram-webapp";
+import { inviteLink } from "@/lib/app-links";
 
 export const Route = createFileRoute("/friends")({
   head: () => ({
@@ -34,8 +35,7 @@ function FriendsPage() {
   });
   if (!s) return null;
   const { me, econ } = s;
-  const bot = s.settings.botUsername ?? "talon_bot";
-  const link = `https://t.me/${bot}?startapp=r${me.tgId}`;
+  const link = s.demo ? null : inviteLink(s.settings.botUsername, me.tgId);
   const shareText = "⛏ I'm mining TALON on Telegram. Join with my link and get a head start!";
   const friendNode = s.servers.find((x) => x.unlock === "invites");
   const invites = s.tasks.filter((t) => t.kind === "invites").sort((a, b) => a.target - b.target);
@@ -70,17 +70,24 @@ function FriendsPage() {
             </div>
           )}
           <div className="mt-5 grid grid-cols-[1fr_auto] gap-2">
-            <Button size="xl" onClick={() => (s.demo ? toast("Open TALON in Telegram to invite") : shareLink(link, shareText))}>
+            <Button size="xl" onClick={() => (link ? shareLink(link, shareText) : toast("Open TALON in Telegram to invite"))}>
               <Send /> Invite friends
             </Button>
             <Button
               size="xl"
               variant="glass"
               className="px-5"
-              onClick={() => {
-                void navigator.clipboard?.writeText(link);
-                haptic.success();
-                toast.success("Invite link copied");
+              aria-label="Copy invite link"
+              title="Copy invite link"
+              onClick={async () => {
+                if (!link) { toast("Open TALON in Telegram to invite"); return; }
+                try {
+                  await copyText(link);
+                  haptic.success();
+                  toast.success("Invite link copied");
+                } catch (error) {
+                  toast.error((error as Error).message);
+                }
               }}
             >
               <Copy />

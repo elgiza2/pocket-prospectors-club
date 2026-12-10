@@ -4,7 +4,7 @@ import { TaskRow } from "@/routes/tasks";
 import { openLink } from "@/lib/telegram-webapp";
 import type { TaskView } from "@/lib/game/types";
 
-vi.mock("@/lib/telegram-webapp", () => ({ openLink: vi.fn() }));
+vi.mock("@/lib/telegram-webapp", () => ({ openLink: vi.fn(() => true) }));
 
 afterEach(() => {
   cleanup();

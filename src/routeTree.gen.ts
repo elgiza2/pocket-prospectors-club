@@ -18,6 +18,7 @@ import { Route as TonconnectManifestDotjsonRouteImport } from './routes/tonconne
 import { Route as WalletRouteImport } from './routes/wallet'
 import { Route as GameSplatRouteImport } from './routes/game/$'
 import { Route as ApiPublicCronRouteImport } from './routes/api/public/cron'
+import { Route as ApiPublicTonconnectManifestDotjsonRouteImport } from './routes/api/public/tonconnect-manifest[.]json'
 import { Route as ApiPublicMediaSplatRouteImport } from './routes/api/public/media/$'
 import { Route as ApiPublicTelegramWebhookRouteImport } from './routes/api/public/telegram/webhook'
 
@@ -67,6 +68,12 @@ const ApiPublicCronRoute = ApiPublicCronRouteImport.update({
   path: '/api/public/cron',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicTonconnectManifestDotjsonRoute =
+  ApiPublicTonconnectManifestDotjsonRouteImport.update({
+    id: '/api/public/tonconnect-manifest.json',
+    path: '/api/public/tonconnect-manifest.json',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicMediaSplatRoute = ApiPublicMediaSplatRouteImport.update({
   id: '/api/public/media/$',
   path: '/api/public/media/$',
@@ -89,6 +96,7 @@ export interface FileRoutesByFullPath {
   '/wallet': typeof WalletRoute
   '/game/$': typeof GameSplatRoute
   '/api/public/cron': typeof ApiPublicCronRoute
+  '/api/public/tonconnect-manifest.json': typeof ApiPublicTonconnectManifestDotjsonRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
   '/api/public/telegram/webhook': typeof ApiPublicTelegramWebhookRoute
 }
@@ -102,6 +110,7 @@ export interface FileRoutesByTo {
   '/wallet': typeof WalletRoute
   '/game/$': typeof GameSplatRoute
   '/api/public/cron': typeof ApiPublicCronRoute
+  '/api/public/tonconnect-manifest.json': typeof ApiPublicTonconnectManifestDotjsonRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
   '/api/public/telegram/webhook': typeof ApiPublicTelegramWebhookRoute
 }
@@ -116,6 +125,7 @@ export interface FileRoutesById {
   '/wallet': typeof WalletRoute
   '/game/$': typeof GameSplatRoute
   '/api/public/cron': typeof ApiPublicCronRoute
+  '/api/public/tonconnect-manifest.json': typeof ApiPublicTonconnectManifestDotjsonRoute
   '/api/public/media/$': typeof ApiPublicMediaSplatRoute
   '/api/public/telegram/webhook': typeof ApiPublicTelegramWebhookRoute
 }
@@ -131,6 +141,7 @@ export interface FileRouteTypes {
     | '/wallet'
     | '/game/$'
     | '/api/public/cron'
+    | '/api/public/tonconnect-manifest.json'
     | '/api/public/media/$'
     | '/api/public/telegram/webhook'
   fileRoutesByTo: FileRoutesByTo
@@ -144,6 +155,7 @@ export interface FileRouteTypes {
     | '/wallet'
     | '/game/$'
     | '/api/public/cron'
+    | '/api/public/tonconnect-manifest.json'
     | '/api/public/media/$'
     | '/api/public/telegram/webhook'
   id:
@@ -157,6 +169,7 @@ export interface FileRouteTypes {
     | '/wallet'
     | '/game/$'
     | '/api/public/cron'
+    | '/api/public/tonconnect-manifest.json'
     | '/api/public/media/$'
     | '/api/public/telegram/webhook'
   fileRoutesById: FileRoutesById
@@ -171,6 +184,7 @@ export interface RootRouteChildren {
   WalletRoute: typeof WalletRoute
   GameSplatRoute: typeof GameSplatRoute
   ApiPublicCronRoute: typeof ApiPublicCronRoute
+  ApiPublicTonconnectManifestDotjsonRoute: typeof ApiPublicTonconnectManifestDotjsonRoute
   ApiPublicMediaSplatRoute: typeof ApiPublicMediaSplatRoute
   ApiPublicTelegramWebhookRoute: typeof ApiPublicTelegramWebhookRoute
 }
@@ -240,6 +254,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicCronRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/tonconnect-manifest.json': {
+      id: '/api/public/tonconnect-manifest.json'
+      path: '/api/public/tonconnect-manifest.json'
+      fullPath: '/api/public/tonconnect-manifest.json'
+      preLoaderRoute: typeof ApiPublicTonconnectManifestDotjsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/media/$': {
       id: '/api/public/media/$'
       path: '/api/public/media/$'
@@ -267,6 +288,8 @@ const rootRouteChildren: RootRouteChildren = {
   WalletRoute: WalletRoute,
   GameSplatRoute: GameSplatRoute,
   ApiPublicCronRoute: ApiPublicCronRoute,
+  ApiPublicTonconnectManifestDotjsonRoute:
+    ApiPublicTonconnectManifestDotjsonRoute,
   ApiPublicMediaSplatRoute: ApiPublicMediaSplatRoute,
   ApiPublicTelegramWebhookRoute: ApiPublicTelegramWebhookRoute,
 }

@@ -1,5 +1,6 @@
 import type { TonConnectUI } from "@tonconnect/ui";
 import type { PaymentIntent } from "./game/types";
+import { botLink, TON_MANIFEST_PATH } from "./app-links";
 
 let instance: TonConnectUI | null = null;
 
@@ -7,8 +8,8 @@ async function getUI(botUsername: string | null) {
   if (instance) return instance;
   const { TonConnectUI } = await import("@tonconnect/ui");
   instance = new TonConnectUI({
-    manifestUrl: `${window.location.origin}/tonconnect-manifest.json`,
-    actionsConfiguration: botUsername ? { twaReturnUrl: `https://t.me/${botUsername}` as `${string}://${string}` } : {},
+    manifestUrl: `${window.location.origin}${TON_MANIFEST_PATH}`,
+    actionsConfiguration: { twaReturnUrl: `${botLink(botUsername)}?startapp` as `${string}://${string}` },
   });
   return instance;
 }

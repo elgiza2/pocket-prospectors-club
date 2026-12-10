@@ -1,4 +1,5 @@
 /* Thin, SSR-safe wrapper around window.Telegram.WebApp */
+import { externalLink } from "./app-links";
 type HapticStyle = "light" | "medium" | "heavy" | "rigid" | "soft";
 
 interface TgWebApp {
@@ -81,10 +82,19 @@ export const haptic = {
 };
 
 export function openLink(url: string) {
+  if (typeof window === "undefined") return false;
+  const target = externalLink(url);
   const w = tg();
-  if (url.startsWith("https://t.me/") && w) return w.openTelegramLink(url);
-  if (w) return w.openLink(url);
-  window.open(url, "_blank", "noopener");
+  if (w) {
+    if (target.hostname === "t.me") w.openTelegramLink(target.href);
+    else w.openLink(target.href);
+  } else window.open(target.href, "_blank", "noopener,noreferrer");
+  return true;
+}
+
+export async function copyText(text: string) {
+  if (typeof navigator === "undefined" || !navigator.clipboard?.writeText) throw new Error("Copy is unavailable. Use Invite friends instead.");
+  await navigator.clipboard.writeText(text);
 }
 
 export function shareLink(url: string, text: string) {

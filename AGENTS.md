@@ -48,3 +48,4 @@ use the editor.
 - Apply the shared app-bg utility to all full-page views, using CDN-backed artwork to keep the visual background consistent.
 - Keep the burning logo in APP_LOGO separate from currency artwork so logo changes never alter currency presentation or values.
 - Render decorative horse flights in the shared game shell, ignoring pointer events and disabling motion for reduced-motion users.
+- Build bot/referral URLs through the shared app-links helpers and serve the TON manifest under /api/public/ so external wallets bypass the preview authentication wall.

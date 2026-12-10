@@ -1,5 +1,6 @@
 import { db, getSettings, rpc } from "./db.server";
 import { absoluteGameAsset } from "./game-assets";
+import { inviteLink } from "./app-links";
 import { fmtTalon } from "./game/format";
 import { adminRole, ensurePlayer } from "./game.server";
 import { escapeHtml, getBot, keyboard, TG_ICON, tgApi, type Btn } from "./telegram.server";
@@ -64,7 +65,7 @@ export function welcomeCaption(firstName: string) {
 
 export async function welcome(chatId: number, firstName: string, appUrl: string) {
   const bot = await getBot();
-  const invite = `https://t.me/${bot.username}?startapp=r${chatId}`;
+  const invite = inviteLink(bot.username, chatId);
   const settings = await getSettings();
   const buttons: Btn[][] = [
     [{ text: "Start mining", icon_custom_emoji_id: TG_ICON.mine, web_app: { url: `${appUrl}/` }, style: "success" }],
