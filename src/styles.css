@@ -373,7 +373,7 @@
   color: inherit;
   filter: none;
 }
-.app-bg [class*="bg-ink/"]:has(> svg.lucide) {
-  background: oklch(0.2 0.04 268);
-  box-shadow: inset 0 0 0 1px oklch(0.68 0.2 45 / 0.35);
+.app-bg [class*="bg-"]:has(> svg.lucide):not(button):not(a):not(.bg-success):not(.bg-destructive) {
+  background: transparent;
+  box-shadow: none;
 }
