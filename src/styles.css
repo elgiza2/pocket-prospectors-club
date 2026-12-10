@@ -75,6 +75,8 @@
   --radius: 1.25rem;
   --ember-ground: oklch(0.17 0.05 268);
   --ember-ground-2: oklch(0.27 0.08 270);
+  --fire: oklch(0.68 0.2 45);
+  --fire-soft: oklch(0.8 0.16 65);
   --ember-glow: oklch(0.7 0.18 48 / 0.22);
 
   /* Neutrals */
@@ -355,4 +357,23 @@
 /* Static flame-like halo: no flashing or automatic animation. */
 .horse-fire {
   filter: drop-shadow(0 -4px 4px var(--tint-orange)) drop-shadow(0 4px 8px var(--lemon-deep));
+}
+
+/* Icons match the fire-horse background */
+.app-bg svg.lucide {
+  color: var(--fire);
+  filter: drop-shadow(0 0 4px oklch(0.68 0.2 45 / 0.45));
+}
+.app-bg .bg-ink svg.lucide,
+.app-bg [class*="bg-ink"] svg.lucide {
+  color: var(--fire-soft);
+}
+.app-bg .bg-success svg.lucide,
+.app-bg .bg-destructive svg.lucide {
+  color: inherit;
+  filter: none;
+}
+.app-bg [class*="bg-ink/"]:has(> svg.lucide) {
+  background: oklch(0.2 0.04 268);
+  box-shadow: inset 0 0 0 1px oklch(0.68 0.2 45 / 0.35);
 }
